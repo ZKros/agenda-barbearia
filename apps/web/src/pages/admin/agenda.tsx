@@ -232,7 +232,9 @@ function Grade({ data, colunas, agendamentos, bloqueios, onAbrir }: GradeProps) 
                   .map((a) => {
                     const ini = minutosNoDia(a.inicio, fuso);
                     const dur = (Date.parse(a.fim) - Date.parse(a.inicio)) / 60_000;
-                    const curto = dur * PX_POR_MINUTO < 40;
+                    // Quanto menor o bloco, menos linhas: 1 (hora e cliente), 2 (+ serviço) ou 3 (uma por linha).
+                    const altura = dur * PX_POR_MINUTO;
+                    const linhas = altura < 40 ? 1 : altura < 58 ? 2 : 3;
                     return (
                       <button
                         key={a.id}
@@ -240,14 +242,16 @@ function Grade({ data, colunas, agendamentos, bloqueios, onAbrir }: GradeProps) 
                         onClick={() => onAbrir(a)}
                         className={clsx(
                           'absolute inset-x-1 overflow-hidden rounded-md border-l-4 px-2 text-left text-xs shadow-sm transition',
-                          curto ? 'flex items-center gap-1.5' : 'py-1',
+                          linhas === 1 ? 'flex items-center' : 'py-1',
                           BLOCO_STATUS[a.status],
                         )}
-                        style={{ top: y(ini) + 1, height: dur * PX_POR_MINUTO - 2 }}
+                        style={{ top: y(ini) + 1, height: altura - 2 }}
                       >
-                        <span className="font-semibold tabular-nums">{horaNoFuso(a.inicio, fuso)}</span>
-                        <span className={clsx('truncate', !curto && 'block font-medium')}>{a.clienteNome}</span>
-                        {!curto && <span className="block truncate opacity-75">{a.servicoNome}</span>}
+                        <span className={clsx('flex min-w-0', linhas === 3 ? 'flex-col' : 'gap-1.5')}>
+                          <span className="font-semibold tabular-nums">{horaNoFuso(a.inicio, fuso)}</span>
+                          <span className="truncate font-medium">{a.clienteNome}</span>
+                        </span>
+                        {linhas > 1 && <span className="block truncate opacity-75">{a.servicoNome}</span>}
                       </button>
                     );
                   })}

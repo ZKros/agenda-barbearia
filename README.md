@@ -7,6 +7,10 @@ O cliente escolhe o serviço, o profissional e um horário livre, sem precisar d
 > **Demo: https://zkros.github.io/agenda-barbearia/**: roda inteira no navegador, com dados fictícios.
 > Para a área da equipe, use `admin@demo.dev` / `admin123` ou `carlos@demo.dev` / `carlos123` (profissional).
 
+| Agenda da equipe | Agendamento pelo cliente |
+| --- | --- |
+| ![Agenda do dia em grade, uma coluna por profissional](docs/agenda.png) | ![Escolha de dia e horário no agendamento](docs/agendamento.png) |
+
 ## O que dá para fazer
 
 **Cliente (sem login)**
