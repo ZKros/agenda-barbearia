@@ -1,0 +1,18 @@
+name: Segurança
+
+# Checklist do SECURITY.md, segredos no histórico do git e npm audit,
+# pelo workflow comum a todos os projetos: https://github.com/ZKros/.github
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 11 * * 1' # toda segunda, para pegar vulnerabilidades novas em dependências
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seguranca:
+    uses: ZKros/.github/.github/workflows/seguranca.yml@main

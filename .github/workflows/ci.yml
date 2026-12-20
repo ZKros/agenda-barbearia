@@ -35,8 +35,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Dependências sem vulnerabilidades conhecidas
-        run: npm audit --audit-level=moderate
       - run: npm test
       - run: npm run typecheck
       - run: npm run build

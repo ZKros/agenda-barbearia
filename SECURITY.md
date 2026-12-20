@@ -4,6 +4,8 @@ Encontrou uma vulnerabilidade? Não abra uma issue pública: use a aba **Securit
 
 ## Checklist antes de publicar
 
+Os itens seguem o [checklist comum aos meus projetos](https://github.com/ZKros/.github/blob/main/CHECKLIST-SEGURANCA.md). A cada push, o workflow `Segurança` confere se esta tabela responde a todos eles, procura segredos no histórico do git (gitleaks) e roda o `npm audit`.
+
 Cada item abaixo foi conferido no código. Os marcados com 🧪 têm teste automatizado que falha se a proteção quebrar (`ProtecoesDeSegurancaTest` e `FluxoDeAgendamentoTest`).
 
 | # | Item | Como está atendido |
