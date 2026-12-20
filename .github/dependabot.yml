@@ -1,0 +1,19 @@
+# Só segurança: atualizações comuns ficam desligadas (open-pull-requests-limit: 0), mas o
+# Dependabot continua abrindo PRs quando uma dependência tem vulnerabilidade conhecida.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+  - package-ecosystem: gradle
+    directory: /apps/api
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0

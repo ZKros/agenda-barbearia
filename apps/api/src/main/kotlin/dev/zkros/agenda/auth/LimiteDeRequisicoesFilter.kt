@@ -1,5 +1,6 @@
 package dev.zkros.agenda.auth
 
+import dev.zkros.agenda.comum.RegistroDeSeguranca
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
@@ -37,7 +38,10 @@ class LimiteDeRequisicoesFilter(
 		val chave = "${request.remoteAddr}|${request.requestURI}"
 		val janela = janelas.compute(chave) { _, atual -> if (atual?.minuto == minuto) atual else Janela(minuto) }!!
 
-		if (janela.contador.incrementAndGet() > porMinuto) {
+		val tentativas = janela.contador.incrementAndGet()
+		if (tentativas > porMinuto) {
+			// Registra só a primeira recusa de cada janela, para um ataque não inundar o log.
+			if (tentativas == porMinuto + 1) RegistroDeSeguranca.evento("limite-de-requisicoes", request)
 			response.status = HttpStatus.TOO_MANY_REQUESTS.value()
 			response.contentType = MediaType.APPLICATION_PROBLEM_JSON_VALUE
 			response.characterEncoding = "UTF-8"

@@ -1,5 +1,6 @@
 package dev.zkros.agenda.comum
 
+import jakarta.servlet.http.HttpServletRequest
 import org.slf4j.LoggerFactory
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.security.access.AccessDeniedException
@@ -47,14 +48,23 @@ class ManipuladorDeErros : ResponseEntityExceptionHandler() {
 	fun regra(e: RegraDeNegocioException) = problema(HttpStatus.UNPROCESSABLE_CONTENT, e.message)
 
 	@ExceptionHandler
-	fun credenciais(e: CredenciaisInvalidasException) = problema(HttpStatus.UNAUTHORIZED, e.message)
+	fun credenciais(e: CredenciaisInvalidasException, request: HttpServletRequest): ResponseEntity<ProblemDetail> {
+		RegistroDeSeguranca.evento("credenciais-invalidas", request)
+		return problema(HttpStatus.UNAUTHORIZED, e.message)
+	}
 
 	@ExceptionHandler
-	fun acessoNegado(e: AcessoNegadoException) = problema(HttpStatus.FORBIDDEN, e.message)
+	fun acessoNegado(e: AcessoNegadoException, request: HttpServletRequest): ResponseEntity<ProblemDetail> {
+		RegistroDeSeguranca.evento("acesso-negado", request)
+		return problema(HttpStatus.FORBIDDEN, e.message)
+	}
 
 	/** Vem do `@PreAuthorize`: sem este handler, o handler genérico abaixo transformaria em 500. */
 	@ExceptionHandler
-	fun acessoNegadoSpring(e: AccessDeniedException) = problema(HttpStatus.FORBIDDEN, "Você não tem permissão para esta ação")
+	fun acessoNegadoSpring(e: AccessDeniedException, request: HttpServletRequest): ResponseEntity<ProblemDetail> {
+		RegistroDeSeguranca.evento("acesso-negado", request)
+		return problema(HttpStatus.FORBIDDEN, "Você não tem permissão para esta ação")
+	}
 
 	@ExceptionHandler
 	fun integridade(e: DataIntegrityViolationException) =

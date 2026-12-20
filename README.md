@@ -34,6 +34,8 @@ O cliente escolhe o serviço, o profissional e um horário livre, sem precisar d
 | Senhas e tokens | BCrypt; JWT HS256 com emissor validado e segredo obrigatório de 32+ caracteres (a API não sobe sem ele). O login leva o mesmo tempo com e-mail existente ou não. Usuário desativado perde o acesso na hora, mesmo com token válido. |
 | Erros | Todas as respostas de erro seguem o Problem Details (RFC 9457), com a mensagem em português no campo `detail`. |
 
+O checklist completo de segurança (27 itens, com o que é testado) está em [SECURITY.md](SECURITY.md).
+
 ## Estrutura
 
 ```
@@ -58,7 +60,7 @@ npm install
 npm run dev:web:api
 ```
 
-- Documentação interativa da API (Swagger): http://localhost:8090/swagger-ui.html
+- Documentação interativa da API (Swagger, ligada só em desenvolvimento): http://localhost:8090/swagger-ui.html
 - Só o front, sem API (modo demonstração): `npm run dev:web`
 - Com Docker: `docker compose up --build` sobe PostgreSQL + API (veja as variáveis no `docker-compose.yml`)
 
@@ -82,5 +84,6 @@ Os testes de integração sobem um PostgreSQL de verdade dentro do processo, ent
 | `CORS_ORIGINS` | Endereços do front, separados por vírgula |
 | `ESTABELECIMENTO_NOME`, `ESTABELECIMENTO_ENDERECO`, `ESTABELECIMENTO_TELEFONE` | Dados exibidos para o cliente |
 | `PORT` | Porta HTTP (padrão 8090) |
+| `SWAGGER_ENABLED` | `true` liga a documentação interativa (desligada por padrão) |
 
 Antecedência mínima, prazo de cancelamento, intervalo entre horários e limite por telefone ficam em `apps/api/src/main/resources/application.yml`.

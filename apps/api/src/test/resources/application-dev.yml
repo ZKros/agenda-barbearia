@@ -4,3 +4,8 @@ agenda:
     segredo: segredo-de-desenvolvimento-local-com-32-caracteres-ou-mais
   cors:
     origens: http://localhost:5173,http://127.0.0.1:5173
+springdoc:
+  swagger-ui:
+    enabled: true
+  api-docs:
+    enabled: true

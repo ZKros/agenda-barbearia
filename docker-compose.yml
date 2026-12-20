@@ -31,6 +31,7 @@ services:
       ADMIN_EMAIL: admin@exemplo.com
       ADMIN_SENHA: troque-esta-senha
       CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      SWAGGER_ENABLED: "true"
     ports:
       - '127.0.0.1:8090:8090'
 
