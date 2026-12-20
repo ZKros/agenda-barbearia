@@ -4,7 +4,7 @@ O cliente escolhe o serviço, o profissional e um horário livre, sem precisar d
 
 **API em Kotlin + Spring Boot 4 · PostgreSQL · front em React 19 + TypeScript + Tailwind 4**
 
-> **Demo:** a versão no GitHub Pages roda inteira no navegador, com dados fictícios.
+> **Demo: https://zkros.github.io/agenda-barbearia/**: roda inteira no navegador, com dados fictícios.
 > Para a área da equipe, use `admin@demo.dev` / `admin123` ou `carlos@demo.dev` / `carlos123` (profissional).
 
 ## O que dá para fazer
