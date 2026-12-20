@@ -1,0 +1,20 @@
+{
+  "name": "agenda-barbearia",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Agendamento online para barbearias e salões: React + Spring Boot (Kotlin) + PostgreSQL",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w @agenda/web",
+    "dev:web:api": "npm run dev:api -w @agenda/web",
+    "build": "npm run build -w @agenda/web",
+    "build:demo": "npm run build:demo -w @agenda/web",
+    "typecheck": "npm run typecheck -w @agenda/web",
+    "test": "npm test -w @agenda/web"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

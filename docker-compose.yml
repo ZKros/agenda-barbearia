@@ -1,0 +1,38 @@
+# Sobe PostgreSQL + API: docker compose up --build
+# Sem Docker, use ./gradlew bootTestRun em apps/api (PostgreSQL embutido).
+services:
+  db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: agenda
+      POSTGRES_PASSWORD: agenda
+      POSTGRES_DB: agenda
+    ports:
+      # Só acessível desta máquina, não da rede.
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U agenda']
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./apps/api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/agenda
+      DATABASE_USER: agenda
+      DATABASE_PASSWORD: agenda
+      # Troque por um valor seu: openssl rand -base64 48
+      JWT_SECRET: troque-este-segredo-por-um-valor-aleatorio-longo
+      ADMIN_EMAIL: admin@exemplo.com
+      ADMIN_SENHA: troque-esta-senha
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - '127.0.0.1:8090:8090'
+
+volumes:
+  pgdata:

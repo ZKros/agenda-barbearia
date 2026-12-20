@@ -1,0 +1,6 @@
+# Só para desenvolvimento local. Nunca use estes valores em produção.
+agenda:
+  jwt:
+    segredo: segredo-de-desenvolvimento-local-com-32-caracteres-ou-mais
+  cors:
+    origens: http://localhost:5173,http://127.0.0.1:5173

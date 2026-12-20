@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: agenda-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/agenda}
+    username: ${DATABASE_USER:agenda}
+    password: ${DATABASE_PASSWORD:agenda}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+        jdbc:
+          time_zone: UTC
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${PORT:8090}
+  error:
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+agenda:
+  estabelecimento:
+    nome: ${ESTABELECIMENTO_NOME:Studio Navalha}
+    endereco: ${ESTABELECIMENTO_ENDERECO:Rua Exemplo, 100 - Centro}
+    telefone: ${ESTABELECIMENTO_TELEFONE:(27) 3000-0000}
+  # Fuso em que os horários de trabalho são definidos e exibidos.
+  fuso: America/Sao_Paulo
+  # Os horários livres são oferecidos de 15 em 15 minutos.
+  passo-minutos: 15
+  # O cliente agenda com pelo menos 1 hora de antecedência e até 60 dias à frente.
+  antecedencia-minima-minutos: 60
+  dias-maximos: 60
+  # O cliente pode cancelar até 2 horas antes.
+  cancelamento-ate-minutos-antes: 120
+  # Proteção contra abuso: agendamentos futuros por telefone.
+  agendamentos-futuros-por-telefone: 3
+  jwt:
+    # Obrigatório e com pelo menos 32 caracteres. Nunca use o valor de exemplo em produção.
+    segredo: ${JWT_SECRET:}
+    validade-horas: 12
+  cors:
+    origens: ${CORS_ORIGINS:http://localhost:5173}
+  admin-inicial:
+    # Se ainda não houver administrador, cria um com estes dados ao subir.
+    nome: ${ADMIN_NOME:Administrador}
+    email: ${ADMIN_EMAIL:}
+    senha: ${ADMIN_SENHA:}
+  limite-requisicoes:
+    # Requisições por minuto, por IP, nos endpoints sensíveis (login e criar agendamento).
+    por-minuto: 10

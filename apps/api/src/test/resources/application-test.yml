@@ -1,0 +1,5 @@
+agenda:
+  jwt:
+    segredo: segredo-dos-testes-automatizados-com-32-caracteres
+  limite-requisicoes:
+    por-minuto: 1000

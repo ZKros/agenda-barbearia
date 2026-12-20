@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-brand-50: #fffbeb;
+  --color-brand-100: #fef3c7;
+  --color-brand-200: #fde68a;
+  --color-brand-500: #f59e0b;
+  --color-brand-600: #d97706;
+  --color-brand-700: #b45309;
+}
+
+@layer base {
+  html {
+    @apply bg-stone-50 text-stone-800 antialiased;
+  }
+  ::selection {
+    @apply bg-brand-100;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(28 25 23 / 0.5);
+  backdrop-filter: blur(2px);
+}
+
+/* Faixas diagonais para períodos bloqueados na agenda. */
+.listras {
+  background-image: repeating-linear-gradient(135deg, rgb(231 229 228) 0 6px, rgb(245 245 244) 6px 12px);
+}
