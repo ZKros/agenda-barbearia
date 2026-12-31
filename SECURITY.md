@@ -12,7 +12,7 @@ Cada item abaixo foi conferido no código. Os marcados com 🧪 têm teste autom
 | --- | --- | --- |
 | 1 | Autenticação de verdade | JWT HS256 assinado pelo servidor, com emissor e expiração validados; usuário desativado perde o acesso na hora, mesmo com token válido. 🧪 |
 | 2 | Chaves de API escondidas | Nenhuma chave no código nem no front. O segredo do JWT vem de `JWT_SECRET`. |
-| 3 | Banco protegido | No `docker-compose`, o PostgreSQL só escuta em `127.0.0.1`. A API acessa só pelo usuário da aplicação. |
+| 3 | Banco protegido | No `compose.yaml`, o PostgreSQL só escuta em `127.0.0.1`. A API acessa só pelo usuário da aplicação. |
 | 4 | HTTPS obrigatório | HSTS enviado pelo Spring Security em conexões HTTPS. Em produção, a API fica atrás de um proxy com TLS. A demo no GitHub Pages já é HTTPS. |
 | 5 | Senhas com hash | BCrypt. O login leva o mesmo tempo com e-mail existente ou não, para não revelar quem tem conta. |
 | 6 | Formulários validados no servidor | Bean Validation em todos os corpos (`@NotBlank`, `@Size`, `@Email`, limites de duração e preço). O telefone é normalizado e conferido no servidor. 🧪 |
@@ -34,7 +34,7 @@ Cada item abaixo foi conferido no código. Os marcados com 🧪 têm teste autom
 | 22 | Pacotes sem uso removidos | O front tem só 7 dependências de produção, todas em uso. |
 | 23 | Busca por arquivos expostos | `.gitignore` cobre `.env`, `build/`, `dist/` e o banco local. Nenhum arquivo sensível no repositório. |
 | 24 | Histórico do git sem segredos vazados | Histórico varrido por chaves privadas, tokens (GitHub, AWS, Stripe, Slack, Google, OpenAI) e JWTs: nada encontrado. Secret scanning com push protection ativo no GitHub. |
-| 25 | Chaves comprometidas revogadas | Nenhuma chave real foi exposta. Os valores do `docker-compose.yml` e do perfil `dev` são de exemplo e precisam ser trocados num deploy de verdade. |
+| 25 | Chaves comprometidas revogadas | Nenhuma chave real foi exposta. Os valores do `compose.yaml` e do perfil `dev` são de exemplo e precisam ser trocados num deploy de verdade. |
 | 26 | Revisão de segurança | CodeQL (Kotlin, TypeScript e Actions) em todo push, mais esta revisão manual. |
 | 27 | Testes das proteções | `ProtecoesDeSegurancaTest` testa cabeçalhos, token adulterado, expirado ou de outro emissor, usuário desativado, rate limit e Swagger desligado. `FluxoDeAgendamentoTest` testa papéis, agendamento duplo (inclusive concorrente) e a constraint do banco. |
 

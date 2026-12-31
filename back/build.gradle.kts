@@ -31,7 +31,7 @@ repositories {
 
 dependencyManagement {
 	imports {
-		// Mesma versão do PostgreSQL usada no docker-compose.
+		// Mesma versão do PostgreSQL usada no compose.yaml.
 		mavenBom("io.zonky.test.postgres:embedded-postgres-binaries-bom:19.0.0")
 	}
 }
