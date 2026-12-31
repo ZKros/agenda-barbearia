@@ -1,3 +1,13 @@
+buildscript {
+	dependencies {
+		constraints {
+			classpath("org.apache.commons:commons-lang3:3.21.0") {
+				because("o plugin do Spring Boot traz a 3.16.0, com a falha GHSA-j288-q9x7-2f5v")
+			}
+		}
+	}
+}
+
 plugins {
 	kotlin("jvm") version "2.4.21"
 	kotlin("plugin.spring") version "2.4.21"
