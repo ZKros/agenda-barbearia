@@ -1,5 +1,5 @@
 import type { ApiClient } from './client';
-import { demoClient } from './demo/demo-client';
+import { demoClient } from '@/api/demo/demo-client';
 import { httpClient } from './http';
 
 export const isDemo = import.meta.env.VITE_DATA_SOURCE !== 'api';

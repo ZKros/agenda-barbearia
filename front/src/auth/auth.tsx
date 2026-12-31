@@ -4,7 +4,7 @@ import { Navigate, Outlet, useLocation } from 'react-router';
 import { api } from '@/api';
 import { tokenStorage } from '@/api/token';
 import type { LoginInput, Usuario } from '@/api/types';
-import { Spinner } from '@/components/ui/misc';
+import { Spinner } from '@/components/ui/spinner';
 
 interface AuthState {
   usuario: Usuario | null;
