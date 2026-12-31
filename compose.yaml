@@ -1,5 +1,5 @@
 # Sobe PostgreSQL + API: docker compose up --build
-# Sem Docker, use ./gradlew bootTestRun em apps/api (PostgreSQL embutido).
+# Sem Docker, use ./gradlew bootTestRun em back/ (PostgreSQL embutido).
 services:
   db:
     image: postgres:19-alpine
@@ -11,14 +11,14 @@ services:
       # Só acessível desta máquina, não da rede.
       - '127.0.0.1:5432:5432'
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U agenda']
       interval: 5s
       retries: 10
 
   api:
-    build: ./apps/api
+    build: ./back
     depends_on:
       db:
         condition: service_healthy

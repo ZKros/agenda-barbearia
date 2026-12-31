@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Agendamento online para barbearias e salões: React + Spring Boot (Kotlin) + PostgreSQL",
   "workspaces": [
-    "apps/web"
+    "front"
   ],
   "scripts": {
     "dev:web": "npm run dev -w @agenda/web",

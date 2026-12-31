@@ -26,5 +26,5 @@ jobs:
           java-version: 25
       - uses: gradle/actions/dependency-submission@v6
         with:
-          build-root-directory: apps/api
+          build-root-directory: back
           dependency-graph: generate-and-submit

@@ -43,9 +43,10 @@ O checklist completo de segurança (27 itens, com o que é testado) está em [SE
 ## Estrutura
 
 ```
-apps/
-  api/   Spring Boot 4 + Kotlin, Gradle, Flyway, Spring Security (JWT), springdoc
-  web/   React 19 + Vite + Tailwind 4 + TanStack Query
+back/    Spring Boot 4 + Kotlin, Gradle, Flyway, Spring Security (JWT), springdoc
+front/   React 19 + Vite + Tailwind 4 + TanStack Query
+docs/    imagens do README
+compose.yaml   PostgreSQL + API
 ```
 
 A API é organizada por assunto (`agendamento`, `profissional`, `servico`, `bloqueio`, `auth`), cada um com entidade, repositório, serviço e controller.
@@ -56,7 +57,7 @@ Requisitos: **JDK 25** e **Node 22+**. Docker é opcional.
 
 ```bash
 # API com PostgreSQL embutido (sem Docker) e dados de demonstração, em http://localhost:8090
-cd apps/api
+cd back
 ./gradlew bootTestRun
 
 # Em outro terminal: front ligado nessa API, em http://127.0.0.1:5173
@@ -66,12 +67,12 @@ npm run dev:web:api
 
 - Documentação interativa da API (Swagger, ligada só em desenvolvimento): http://localhost:8090/swagger-ui.html
 - Só o front, sem API (modo demonstração): `npm run dev:web`
-- Com Docker: `docker compose up --build` sobe PostgreSQL + API (veja as variáveis no `docker-compose.yml`)
+- Com Docker: `docker compose up --build` sobe PostgreSQL + API (veja as variáveis no `compose.yaml`)
 
 ## Testes
 
 ```bash
-cd apps/api && ./gradlew test   # unidade + integração com PostgreSQL real (embutido)
+cd back && ./gradlew test   # unidade + integração com PostgreSQL real (embutido)
 npm test                        # regras de horário e fuso do front
 npm run typecheck
 ```
@@ -90,4 +91,4 @@ Os testes de integração sobem um PostgreSQL de verdade dentro do processo, ent
 | `PORT` | Porta HTTP (padrão 8090) |
 | `SWAGGER_ENABLED` | `true` liga a documentação interativa (desligada por padrão) |
 
-Antecedência mínima, prazo de cancelamento, intervalo entre horários e limite por telefone ficam em `apps/api/src/main/resources/application.yml`.
+Antecedência mínima, prazo de cancelamento, intervalo entre horários e limite por telefone ficam em `back/src/main/resources/application.yml`.

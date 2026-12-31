@@ -29,7 +29,7 @@ management:
       exposure:
         include: health
 
-# Documentação interativa: desligada por padrão (produção); ligada no perfil dev e no docker-compose.
+# Documentação interativa: desligada por padrão (produção); ligada no perfil dev e no compose.yaml.
 springdoc:
   swagger-ui:
     enabled: ${SWAGGER_ENABLED:false}
