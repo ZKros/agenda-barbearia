@@ -30,7 +30,7 @@ Cada item abaixo foi conferido no código. Os marcados com 🧪 têm teste autom
 | 18 | Uploads com tipo e tamanho limitados | Não há upload. |
 | 19 | Preços conferidos no servidor | O preço vem do banco, não do cliente, e fica gravado no agendamento. O cliente não consegue mudar o valor. |
 | 20 | Debug desligado em produção | Respostas de erro sem mensagem interna nem stack trace (Problem Details). Swagger desligado por padrão (`SWAGGER_ENABLED`). Actuator expõe só `health`, sem detalhes. 🧪 |
-| 21 | Dependências vulneráveis atualizadas | `npm audit` no CI. Dependabot com alertas e PRs automáticos de correção (npm, Gradle e Actions). |
+| 21 | Dependências vulneráveis atualizadas | `npm audit` no CI. Dependabot com alertas e PRs automáticos de correção (npm, Gradle e Actions). As do Gradle chegam ao GitHub pelo workflow `dependencias.yml`. |
 | 22 | Pacotes sem uso removidos | O front tem só 7 dependências de produção, todas em uso. |
 | 23 | Busca por arquivos expostos | `.gitignore` cobre `.env`, `build/`, `dist/` e o banco local. Nenhum arquivo sensível no repositório. |
 | 24 | Histórico do git sem segredos vazados | Histórico varrido por chaves privadas, tokens (GitHub, AWS, Stripe, Slack, Google, OpenAI) e JWTs: nada encontrado. Secret scanning com push protection ativo no GitHub. |

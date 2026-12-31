@@ -1,0 +1,30 @@
+name: Dependências do Gradle
+
+# O GitHub não lê projetos Gradle sozinho. Este envio põe as dependências da API no grafo de
+# dependências, e só assim o Dependabot consegue alertar sobre elas.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enviar:
+    name: Enviar ao grafo de dependências
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # exigido pela API que recebe as dependências
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/dependency-submission@v6
+        with:
+          build-root-directory: apps/api
+          dependency-graph: generate-and-submit
