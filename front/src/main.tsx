@@ -5,7 +5,8 @@ import { createHashRouter, Navigate, RouterProvider } from 'react-router';
 import { Toaster } from 'sonner';
 import { ApiError } from '@/api';
 import { AuthProvider, RequireAdmin, RequireAuth } from '@/auth/auth';
-import { AdminLayout, PublicLayout } from '@/components/layouts';
+import { AdminLayout } from '@/components/layouts/admin-layout';
+import { PublicLayout } from '@/components/layouts/public-layout';
 import { AgendarPage } from '@/pages/publico/agendar';
 import './index.css';
 

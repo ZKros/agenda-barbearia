@@ -49,7 +49,7 @@ docs/    imagens do README
 compose.yaml   PostgreSQL + API
 ```
 
-A API é organizada por assunto (`agendamento`, `profissional`, `servico`, `bloqueio`, `auth`), cada um com entidade, repositório, serviço e controller.
+A API é organizada por assunto (`agendamento`, `profissional`, `servico`, `bloqueio`, `auth`), cada um com entidade, repositório, serviço, DTOs e controller em arquivos próprios. As pastas começam no assunto: a [convenção do Kotlin](https://kotlinlang.org/docs/coding-conventions.html#directory-structure) recomenda omitir a parte comum do pacote (`dev.zkros.agenda`).
 
 ## Rodando localmente
 
